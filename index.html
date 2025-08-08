@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vinicius • Desenvolvedor</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --primary:#4CAF50;
+      --primary-2:#3e8e41;
+      --bg:#f4f6f8;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --accent:#06b6d4;
+      --glass: rgba(255,255,255,0.65);
+    }
+
+    /* Dark mode variables (applied to body.dark) */
+    body.dark { --bg:#0b1020; --card: rgba(20,20,30,0.7); --text:#e6eef8; --muted:#9aa6b2; --glass: rgba(255,255,255,0.03); }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:'Poppins',sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased;
+      transition: background .35s, color .35s;
+    }
+
+    /* Sticky header */
+    header.topbar{
+      position:fixed; left:0; right:0; top:0; z-index:1000;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 22px; gap:12px;
+      background: linear-gradient(90deg,var(--primary),var(--primary-2));
+      color:#fff; box-shadow:0 6px 20px rgba(0,0,0,0.12);
+      transition: padding .25s, box-shadow .25s, background .3s;
+    }
+    header.topbar.scrolled{ padding:8px 20px; box-shadow:0 10px 30px rgba(0,0,0,0.22); background: linear-gradient(90deg,var(--primary-2),#2f7a34); }
+
+    .brand { display:flex; gap:12px; align-items:center; font-weight:700; letter-spacing:0.2px }
+    .brand img{ width:40px; height:40px; border-radius:50%; object-fit:cover; box-shadow:0 6px 18px rgba(0,0,0,0.18) }
+
+    nav.topnav a{ color:#fff; text-decoration:none; margin:0 10px; font-weight:500; font-size:0.95rem; opacity:.95 }
+    nav.topnav a:hover{ color: #eafaf0; text-decoration:underline }
+
+    /* Dark mode toggle button */
+    .controls{ display:flex; gap:8px; align-items:center }
+    .btn-circle{ width:42px; height:42px; border-radius:50%; border:none; cursor:pointer; display:inline-grid; place-items:center; background:rgba(255,255,255,0.12); color:#fff; font-size:16px; box-shadow:0 6px 18px rgba(0,0,0,0.12) }
+    .btn-circle:active{ transform:scale(.98) }
+
+    /* Main container */
+    main{ padding-top:110px; padding-bottom:60px; }
+
+    /* HERO */
+    .hero{
+      max-width:1100px; margin:26px auto; padding:42px; border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7));
+      backdrop-filter: blur(6px);
+      box-shadow:0 20px 50px rgba(10,20,30,0.06);
+      display:grid; grid-template-columns: 220px 1fr; gap:26px; align-items:center;
+    }
+    body.dark .hero{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)) }
+
+    .hero .photo{ width:200px; display:flex; justify-content:center; }
+    .hero .photo img{ width:160px; height:160px; border-radius:50%; object-fit:cover; border:6px solid rgba(255,255,255,0.65); box-shadow:0 12px 30px rgba(0,0,0,0.12) }
+
+    .hero h1{ margin:0 0 6px; font-size:1.8rem; }
+    .hero p.lead{ margin:6px 0 14px; color:var(--muted) }
+
+    .hero .cta{ display:flex; gap:12px; flex-wrap:wrap }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; border:none; cursor:pointer; padding:10px 16px; border-radius:999px;
+      background:var(--primary); color:#fff; font-weight:600; box-shadow:0 8px 22px rgba(43,132,66,0.18);
+    }
+    .btn.secondary{ background:transparent; border:1px solid rgba(0,0,0,0.06); color:var(--text) }
+    body.dark .btn.secondary{ border:1px solid rgba(255,255,255,0.06) }
+
+    /* Sections */
+    .container{ max-width:1100px; margin:22px auto; padding:0 18px }
+    section.panel{ margin:18px auto; background:var(--card); border-radius:12px; padding:26px; box-shadow:0 10px 30px rgba(2,6,23,0.04) }
+    body.dark section.panel{ box-shadow: none }
+
+    section.panel h2{ margin:0 0 14px; display:flex; align-items:center; gap:12px; font-size:1.2rem }
+    section.panel h2 .marker{ width:6px; height:26px; background:var(--primary); border-radius:4px }
+
+    /* Skills bars */
+    .skills{ display:grid; grid-template-columns: repeat(2,1fr); gap:14px }
+    .skill{
+      background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+      padding:12px; border-radius:10px;
+    }
+    .skill .meta{ display:flex; justify-content:space-between; font-weight:600; margin-bottom:8px; color:var(--muted) }
+    .bar{ height:10px; background:rgba(0,0,0,0.06); border-radius:999px; overflow:hidden }
+    .bar > i{ display:block; height:100%; width:0%; background: linear-gradient(90deg,var(--primary),var(--accent)); border-radius:999px; transition:width 1s cubic-bezier(.2,.9,.3,1) }
+
+    /* Services */
+    .services-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px }
+    .service{ padding:18px; border-radius:10px; background: linear-gradient(180deg, var(--glass), transparent); border:1px solid rgba(0,0,0,0.03) }
+    .service i{ font-size:28px; margin-bottom:10px; color:var(--primary) }
+    .service h3{ margin:0 0 6px; font-size:1.05rem }
+    .service p{ margin:0; color:var(--muted); font-size:0.95rem }
+
+    /* Projects grid */
+    .projects-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px }
+    .card{ border-radius:10px; overflow:hidden; background:var(--card); box-shadow:0 8px 26px rgba(2,6,23,0.04) }
+    .card img{ width:100%; height:160px; object-fit:cover; display:block; transition:transform .6s; }
+    .card .body{ padding:12px }
+    .card:hover img{ transform:scale(1.06) }
+
+    /* Testimonials (simple carousel) */
+    .testimonials{ position:relative; padding:14px; display:flex; gap:12px; align-items:center; justify-content:center }
+    .testi{ max-width:720px; text-align:center; padding:18px 20px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9)); }
+    .testi p{ font-style:italic; color:var(--muted); margin:10px 0 14px }
+    .testi h4{ margin:0; font-size:1rem }
+    .testi small{ color:var(--muted) }
+
+    .testi-controls{ display:flex; gap:8px; margin-top:8px; justify-content:center }
+    .dot{ width:10px; height:10px; border-radius:50%; background:rgba(0,0,0,0.12); display:inline-block; cursor:pointer }
+    .dot.active{ background:var(--primary) }
+
+    /* Back to top */
+    .to-top{ position:fixed; right:18px; bottom:22px; width:46px; height:46px; border-radius:10px; display:grid; place-items:center; background:var(--primary); color:#fff; box-shadow:0 10px 30px rgba(2,6,23,0.15); cursor:pointer; z-index:900; opacity:0; transform:translateY(30px); transition:opacity .25s, transform .25s }
+    .to-top.show{ opacity:1; transform:translateY(0) }
+
+    /* Footer */
+    footer{ margin-top:28px; padding:22px 12px; text-align:center; background:transparent; color:var(--muted) }
+    .socials{ display:flex; gap:12px; justify-content:center; margin-top:10px }
+    .socials a{ text-decoration:none; color:var(--muted); font-size:18px }
+    .socials a:hover{ color:var(--primary) }
+
+    /* Animations & entrance using util classes (.anim, .show) */
+    .anim{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.3,1) }
+    .anim.show{ opacity:1; transform:none }
+
+    /* Responsive */
+    @media (max-width:900px){ .hero{ grid-template-columns: 1fr; text-align:center } .hero .photo{ order:-1; justify-content:center } .skills{ grid-template-columns:1fr } }
+    @media (max-width:520px){ nav.topnav a{ display:none } .brand{ gap:8px } .hero{ padding:22px } .card img{ height:140px } }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR / NAV -->
+  <header class="topbar" id="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="brand">
+        <img src="minha_foto.jpg.jpeg" alt="Vinicius">
+        <div style="line-height:1">
+          <div style="font-size:0.95rem">Vinicius Alberto</div>
+          <div style="font-size:0.75rem;opacity:.9">Desenvolvedor </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="topnav" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#habilidades">Skills</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <div class="controls">
+      <button class="btn-circle" id="contactBtn" title="Contato rápido">
+        <i class="fa-regular fa-envelope"></i>
+      </button>
+      <button class="btn-circle" id="darkToggle" title="Dark / Light">
+        <i class="fa-solid fa-moon" id="darkIcon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero anim" id="hero">
+      <div class="photo">
+        <img src="minha_foto.jpg.jpeg" alt="Foto Vinicius">
+      </div>
+      <div>
+        <h1 class="anim">Olá, eu sou <strong style="color:var(--primary)">Vinicius Alberto</strong></h1>
+        <p class="lead anim">Desenvolvedor  — crio aplicações web modernas, rápidas e bem pensadas. Trabalho com front-end, back-end e deploy.</p>
+
+        <div class="cta anim" style="--gap:12px">
+          <button class="btn" onclick="document.querySelector('#projetos').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-folder-open"></i> Meus Projetos
+          </button>
+          <button class="btn secondary" onclick="document.querySelector('#contato').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-phone"></i> Fale Comigo
+          </button>
+        </div>
+
+        <div style="margin-top:14px" class="anim">
+          <small style="color:var(--muted)">Disponível para trabalho remoto e freelance • Aberto a oportunidades</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- SOBRE -->
+      <section id="sobre" class="panel anim">
+        <h2><span class="marker"></span> Sobre Mim</h2>
+        <p style="color:var(--muted)">Sou apaixonado por resolver problemas com código. Gosto de engenharia limpa, testes e entregar valor rápido ao usuário.</p>
+        <ul style="margin-top:12px; color:var(--muted)">
+          <li>✔️ Experiência com aplicações web escaláveis</li>
+          <li>✔️ Experiencia em HTML CCS JavaScript  JQUERY E REACT</li>
+          <li>✔️ APIs REST, integração com terceiros e automações</li>
+          <li>✔️ Boa comunicação em times multidisciplinares</li>
+        </ul>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="habilidades" class="panel anim">
+        <h2><span class="marker"></span> Skills</h2>
+        <div class="skills">
+          <div class="skill">
+            <div class="meta"><span>HTML / CSS</span><span>90%</span></div>
+            <div class="bar"><i data-fill="90%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>JavaScript / React/ Jquery</span><span>85%</span></div>
+            <div class="bar"><i data-fill="85%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>Python / Django / Flask</span><span>80%</span></div>
+            <div class="bar"><i data-fill="80%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>Banco de dados</span><span>78%</span></div>
+            <div class="bar"><i data-fill="78%"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVIÇOS -->
+      <section id="servicos" class="panel anim">
+        <h2><span class="marker"></span> O que eu faço</h2>
+        <div class="services-grid">
+          <div class="service anim">
+            <i class="fa-solid fa-code"></i>
+            <h3>Desenvolvimento Web</h3>
+            <p>Front-end moderno (javacript css e html) e back-end em Python / Node.js com boas práticas.</p>
+          </div>
+          <div class="service anim">
+            <i class="fa-solid fa-server"></i>
+            <h3>Infra & Deploy</h3>
+            <p>Configuração de servidores, CI/CD e deploy em provedores (Heroku, AWS, DigitalOcean).</p>
+          </div>
+          <div class="service anim">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <h3>Responsividade</h3>
+            <p>Design que funciona bem em desktop, tablet e celular — teste cruzado e otimização.</p>
+          </div>
+          <div class="service anim">
+            <i class="fa-solid fa-bug"></i>
+            <h3>Qualidade & Testes</h3>
+            <p>Testes automatizados, revisão de código e práticas para manter o projeto sustentável.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJETOS -->
+      <section id="projetos" class="panel anim">
+        <h2><span class="marker"></span> Projetos</h2>
+        <div class="projects-grid">
+          <article class="card anim">
+            <img src="https://via.placeholder.com/800x400?text=Projeto+1" alt="Projeto 1">
+            <div class="body">
+              <h3>Portfolio Web</h3>
+              <p style="color:var(--muted)">Site pessoal com CMS simples e design responsivo.</p>
+            </div>
+          </article>
+
+          <article class="card anim">
+            <img src="https://via.placeholder.com/800x400?text=Projeto+2" alt="Projeto 2">
+            <div class="body">
+              <h3>Gerenciador de Tarefas</h3>
+              <p style="color:var(--muted)">App para organizar tarefas, com autenticação e filtros.</p>
+            </div>
+          </article>
+
+          <article class="card anim">
+            <img src="https://via.placeholder.com/800x400?text=Projeto+3" alt="Projeto 3">
+            <div class="body">
+              <h3>API REST</h3>
+              <p style="color:var(--muted)">API robusta com documentação e endpoints protegidos.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- DEPOIMENTOS -->
+      <section id="depoimentos" class="panel anim">
+        <h2><span class="marker"></span> Depoimentos</h2>
+        <div class="testimonials">
+          <div class="testi anim" id="testiBox">
+            <p id="testiText">"Trabalhar com o Vinicius foi uma experiência excelente — entrega rápida e código limpo."</p>
+            <h4 id="testiName">Mariana Silva</h4>
+            <small id="testiRole">Product Manager</small>
+
+            <div class="testi-controls" style="margin-top:14px">
+              <span class="dot active" data-i="0" onclick="jumpTesti(0)"></span>
+              <span class="dot" data-i="1" onclick="jumpTesti(1)"></span>
+              <span class="dot" data-i="2" onclick="jumpTesti(2)"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato" class="panel anim">
+        <h2><span class="marker"></span> Contato</h2>
+        <footer>
+  <p>📞 Telefone: (11) 963043417</p>
+  <p>💬 WhatsApp: <a href="https://wa.me/5511963043417" target="_blank">Clique aqui para conversar</a></p>
+</footer>
+
+       <p style="color:var(--muted)">Quer trabalhar comigo? Me envie um e-mail ou vamos marcar um horário para conversar.</p>
+<ul style="margin-top:12px">
+    <li>Email: <a href="mailto:viniciusalberto969@gmail.com">viniciusalberto969@gmail.com</a></li>
+    <li>LinkedIn: <a href="https://www.linkedin.com/in/vinicius-alberto-17a72216/" target="_blank">linkedin.com/in/vinicius-alberto</a></li>
+    <li>GitHub: <a href="https://github.com/Vinicius125617" target="_blank">github.com/Vinicius125617</a></li>
+    <li>Instagram: <a href="https://www.instagram.com/viniciusmandax/" target="_blank">instagram.com/viniciusmandax</a></li>
+    <li>Facebook: <a href="https://web.facebook.com/vinicius.alberto.5851?locale=pt_BR" target="_blank">facebook.com/vinicius.alberto.5851</a></li>
+</ul>
+
+
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Back to top -->
+  <button class="to-top" id="toTop" title="Voltar ao topo"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <!-- Footer -->
+ <footer>
+ <p>© 2025 Vinícius • Todos os direitos reservados</p>
+<div class="social-icons">
+    <a href="https://github.com/Vinicius125617" target="_blank"><i class="fa-brands fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/vinicius-alberto-17a72216/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="https://www.instagram.com/viniciusmandax/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://wa.me/5511963043417" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://web.facebook.com/vinicius.alberto.5851?locale=pt_BR" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+</div>
+</footer>
+
+
+  <script>
+    // ---------- Utilities ----------
+    const addClassWhenVisible = (els, rootMargin='-80px') => {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+        });
+      }, { root: null, rootMargin, threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    };
+
+    // Add entrance animation to many elements
+    document.addEventListener('DOMContentLoaded', () => {
+      const animEls = document.querySelectorAll('.anim');
+      addClassWhenVisible(Array.from(animEls));
+
+      // Fill skill bars when visible
+      const bars = document.querySelectorAll('.bar > i');
+      const barObserver = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            const el = en.target;
+            const fill = el.getAttribute('data-fill') || '80%';
+            el.style.width = fill;
+            barObserver.unobserve(el);
+          }
+        });
+      }, { root:null, threshold: 0.25 });
+
+      bars.forEach(b => barObserver.observe(b));
+    });
+
+    // ---------- Sticky header effect ----------
+    const topbar = document.getElementById('topbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) topbar.classList.add('scrolled'); else topbar.classList.remove('scrolled');
+
+      // show/hide "back to top"
+      const toTop = document.getElementById('toTop');
+      if (window.scrollY > 300) toTop.classList.add('show'); else toTop.classList.remove('show');
+
+      // parallax: subtle background shift for hero image (if present)
+      const hero = document.getElementById('hero');
+      if (hero) {
+        const rect = hero.getBoundingClientRect();
+        const offset = Math.max(-40, Math.min(40, (window.scrollY - rect.top) * 0.02));
+        hero.style.transform = `translateY(${offset}px)`;
+      }
+    });
+
+    // ---------- Dark mode toggle ----------
+    const darkToggle = document.getElementById('darkToggle');
+    const darkIcon = document.getElementById('darkIcon');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const saved = localStorage.getItem('site-dark');
+
+    const applyDark = (on) => {
+      document.body.classList.toggle('dark', on);
+      darkIcon.classList.toggle('fa-moon', !on);
+      darkIcon.classList.toggle('fa-sun', on);
+    };
+
+    applyDark(saved ? saved === '1' : prefersDark);
+
+    darkToggle.addEventListener('click', () => {
+      const on = !document.body.classList.contains('dark');
+      applyDark(on);
+      localStorage.setItem('site-dark', on ? '1' : '0');
+    });
+
+    // ---------- Back to top ----------
+    document.getElementById('toTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ---------- Quick contact button ----------
+    document.getElementById('contactBtn').addEventListener('click', () => {
+      window.location.href = 'mailto:viniciusalberto960@gmail.com';
+    });
+
+    // ---------- Testimonials carousel (simple) ----------
+    const testimonials = [
+      { text: '"Trabalhar com o Vinicius foi excelente — entrega rápida e código limpo."', name: 'Mariana Silva', role:'Product Manager' },
+      { text: '"Ótima comunicação e proatividade; recomendo para projetos web."', name: 'Rafael Costa', role:'Tech Lead' },
+      { text: '"Resolveram problemas complexos e entregaram antes do prazo."', name: 'Carla Mendes', role:'Founder' }
+    ];
+    let testiIndex = 0;
+    const testiText = document.getElementById('testiText');
+    const testiName = document.getElementById('testiName');
+    const testiRole = document.getElementById('testiRole');
+    const dots = document.querySelectorAll('.dot');
+
+    function showTesti(i){
+      const t = testimonials[i];
+      testiText.textContent = t.text;
+      testiName.textContent = t.name;
+      testiRole.textContent = t.role;
+      dots.forEach(d => d.classList.toggle('active', Number(d.dataset.i) === i));
+    }
+
+    function nextTesti(){
+      testiIndex = (testiIndex + 1) % testimonials.length;
+      showTesti(testiIndex);
+    }
+
+    function jumpTesti(i){
+      testiIndex = i % testimonials.length;
+      showTesti(testiIndex);
+    }
+
+    // Start
+    showTesti(0);
+    let testiTimer = setInterval(nextTesti, 5000);
+
+    // Pause on hover
+    const testiBox = document.getElementById('testiBox');
+    testiBox.addEventListener('mouseenter', () => clearInterval(testiTimer));
+    testiBox.addEventListener('mouseleave', () => testiTimer = setInterval(nextTesti, 5000));
+
+    // ---------- Small niceties ----------
+    // current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // smooth internal anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+
+    // make elements with class .anim show if already in viewport on load
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.anim').forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) el.classList.add('show');
+      });
+    });
+  </script>
+</body>
+</html>
