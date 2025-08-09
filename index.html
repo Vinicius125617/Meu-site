@@ -107,7 +107,7 @@
     /* Projects grid */
     .projects-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px }
     .card{ border-radius:10px; overflow:hidden; background:var(--card); box-shadow:0 8px 26px rgba(2,6,23,0.04) }
-    .card img{ width:100%; height:160px; object-fit:cover; display:block; transition:transform .6s; }
+    .card img{ width:100%; height: 250px;px;; object-fit:contain; display:block; transition:transform .6s; }
     .card .body{ padding:12px }
     .card:hover img{ transform:scale(1.06) }
 
@@ -147,7 +147,7 @@
   <header class="topbar" id="topbar">
     <div style="display:flex;align-items:center;gap:12px">
       <div class="brand">
-        <img src="minha_foto.jpg.jpeg" alt="Vinicius">
+        <img src="imagens/imagens_foto.jpg" alt="Foto Vinícius">
         <div style="line-height:1">
           <div style="font-size:0.95rem">Vinicius Alberto</div>
           <div style="font-size:0.75rem;opacity:.9">Desenvolvedor </div>
@@ -178,7 +178,7 @@
     <!-- HERO -->
     <section class="hero anim" id="hero">
       <div class="photo">
-        <img src="minha_foto.jpg.jpeg" alt="Foto Vinicius">
+        <img src="imagens/imagens_foto.jpg" alt="Foto Vinícius">
       </div>
       <div>
         <h1 class="anim">Olá, eu sou <strong style="color:var(--primary)">Vinicius Alberto</strong></h1>
@@ -264,33 +264,37 @@
 
       <!-- PROJETOS -->
       <section id="projetos" class="panel anim">
-        <h2><span class="marker"></span> Projetos</h2>
-        <div class="projects-grid">
-          <article class="card anim">
-            <img src="https://via.placeholder.com/800x400?text=Projeto+1" alt="Projeto 1">
-            <div class="body">
-              <h3>Portfolio Web</h3>
-              <p style="color:var(--muted)">Site pessoal com CMS simples e design responsivo.</p>
-            </div>
-          </article>
+    <h2><span class="marker"></span> Projetos</h2>
+    <div class="projects-grid">
 
-          <article class="card anim">
-            <img src="https://via.placeholder.com/800x400?text=Projeto+2" alt="Projeto 2">
-            <div class="body">
-              <h3>Gerenciador de Tarefas</h3>
-              <p style="color:var(--muted)">App para organizar tarefas, com autenticação e filtros.</p>
-            </div>
-          </article>
+        <article class="card anim">
+    <img src="imagens/portfolio.jpg.png" alt="Projeto 1">
+    <div class="body">
+        <h3>Portfolio Web</h3>
+        <p style="color:var(--muted)">Site pessoal com CMS simples e design responsivo.</p>
+    </div>
+</article>
 
-          <article class="card anim">
-            <img src="https://via.placeholder.com/800x400?text=Projeto+3" alt="Projeto 3">
-            <div class="body">
-              <h3>API REST</h3>
-              <p style="color:var(--muted)">API robusta com documentação e endpoints protegidos.</p>
-            </div>
-          </article>
-        </div>
-      </section>
+<article class="card anim">
+    <img src="imagens/gerenciador-tarefas.jpg.png" alt="Projeto 2">
+    <div class="body">
+        <h3>Gerenciador de Tarefas</h3>
+        <p style="color:var(--muted)">App para organizar tarefas, com autenticação e filtros.</p>
+    </div>
+</article>
+
+<article class="card anim">
+    <img src="imagens/api-nest.jpg.png" alt="Projeto 3">
+    <div class="body">
+        <h3>API REST</h3>
+        <p style="color:var(--muted)">API robusta com documentação e endpoints protegidos.</p>
+    </div>
+</article>
+
+
+    </div>
+</section>
+
 
       <!-- DEPOIMENTOS -->
       <section id="depoimentos" class="panel anim">
